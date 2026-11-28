@@ -4098,5 +4098,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c490462b27e032842a179453a7c7d448, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Truck
-  moveSpeed: 20
-  turnSpeed: 540
+  data: {fileID: 11400000, guid: 5f0de9ca0a22f0f45a0354ed924a63d4, type: 2}

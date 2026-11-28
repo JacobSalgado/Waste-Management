@@ -26,7 +26,7 @@ public class Testing : MonoBehaviour
     //[SerializeField] private PathfindingVisual pathfindingVisual;
 
     [Header("Trucks")]
-    [SerializeField] private Truck truckPrefab;
+    [SerializeField] private TruckData truckData;
     [SerializeField] private Vector2Int spawnCell = new Vector2Int(0, 0);
 
     [Header("Input")]
@@ -260,7 +260,8 @@ public class Testing : MonoBehaviour
      */
     private void SpawnTruck(List<Vector3> path)
     {
-        Truck truck = Instantiate(truckPrefab, path[0], Quaternion.identity);
+        Truck truck = Instantiate(truckData.prefab, path[0], Quaternion.identity);
+        truck.Init(truckData);
         truck.SetPath(path);
         truck.OnArrived += HandleTruckArrived;
     }

@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using System;
 using UnityEngine;
@@ -9,14 +8,23 @@ using UnityEngine;
 /// </summary>
 public class Truck : MonoBehaviour
 {
-    [SerializeField] private float moveSpeed = 20f;
-    [SerializeField] private float turnSpeed = 540f;
+    [SerializeField] private TruckData data;
 
     // FOR FUTURE SCRIPTS (currency amount, pickup logic, spawner) can listen for this
     public event Action<Truck> OnArrived;
 
     private List<Vector3> waypoints;
     private int currentIndex;
+
+    public TruckData Data
+    {
+        get { return data; }
+    }
+
+    public void Init(TruckData data)
+    {
+        this.data = data;
+    }
 
     /**
      * @brief call this after the truck instantiates
@@ -34,6 +42,12 @@ public class Truck : MonoBehaviour
             firstDirection = Vector3.up;
 
         transform.rotation = GridSpace.FacingRotation(firstDirection);
+    }
+
+    private void Awake()
+    {
+        if (data == null)
+            Debug.LogError($"{name} has no TruckData assigned", this);
     }
 
     private void Update()
@@ -55,12 +69,12 @@ public class Truck : MonoBehaviour
         {
             Quaternion targetRotation = GridSpace.FacingRotation(toTarget);
             transform.rotation = Quaternion.RotateTowards(
-                transform.rotation, targetRotation, turnSpeed * Time.deltaTime);
+                transform.rotation, targetRotation, Data.turnSpeed * Time.deltaTime);
 
         }
 
         // MoveTowards never overshoots, and Time.deltaTime makes speed frame-rate independent.
-        transform.position = Vector3.MoveTowards(transform.position, target, moveSpeed * Time.deltaTime);
+        transform.position = Vector3.MoveTowards(transform.position, target, Data.moveSpeed * Time.deltaTime);
 
         if (transform.position == target)
         {

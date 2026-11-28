@@ -32327,7 +32327,7 @@ MonoBehaviour:
   tilemapGrid: {fileID: 273934774}
   gridWidth: 20
   gridHeight: 15
-  truckPrefab: {fileID: -8151074256870423736, guid: 647508f49176aa744a9c5eda586a3b09, type: 3}
+  truckData: {fileID: 11400000, guid: 5f0de9ca0a22f0f45a0354ed924a63d4, type: 2}
   spawnCell: {x: 0, y: 0}
   leftMouseClick:
     m_Name: LeftClick
@@ -32402,11 +32402,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e950bfde1716454e824ea6f6e7da3af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  currentLandfillAmount: 0
-  maxLandfillAmount: 50
   playerMoney: 500000
   shiftDuration: 300
   shiftTimeRemaining: 0
+  minutes: 0
+  seconds: 0
   currentShift: 0
 --- !u!4 &2095137388 stripped
 Transform:

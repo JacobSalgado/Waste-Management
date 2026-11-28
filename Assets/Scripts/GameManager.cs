@@ -8,11 +8,6 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance{get; private set; }
 
-    [Header("Landfill")]
-    [SerializeField] private int currentLandfillAmount;
-    [SerializeField] private int maxLandfillAmount = 50;
-
-
     [Header("Economy")]
     [SerializeField] private int playerMoney = 500000;
 
@@ -56,8 +51,6 @@ public class GameManager : MonoBehaviour
             shiftTimeRemaining -= Time.deltaTime;
             minutes = Mathf.FloorToInt(shiftTimeRemaining / 60);
             seconds = Mathf.FloorToInt(shiftTimeRemaining % 60);
-            Debug.Log("Minutes left:" + minutes);
-            Debug.Log("Seconds left:" + seconds);
 
             if (shiftTimeRemaining <= 0)
             {

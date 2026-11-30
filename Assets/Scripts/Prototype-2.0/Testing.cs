@@ -28,6 +28,7 @@ public class Testing : MonoBehaviour
     [Header("Trucks")]
     [SerializeField] private TruckData truckData;
     [SerializeField] private Vector2Int spawnCell = new Vector2Int(0, 0);
+    [SerializeField] private WasteData testCargo;
 
     [Header("Input")]
     [SerializeField] private InputAction leftMouseClick =
@@ -216,7 +217,7 @@ public class Testing : MonoBehaviour
             Vector3 worldPosition = GetMouseWorldPosition();
             pathfinding.GetGrid().GetXY(worldPosition, out int x, out int y);
             Vector2Int clickedCell = new Vector2Int(x, y);
-            bool targetIsFacility = facilitiesByCell.ContainsKey(clickedCell);
+            bool targetIsFacility = facilitiesByCell.TryGetValue(clickedCell, out Facility destination);
             Debug.Log($"world: {worldPosition} cell: ({x}, {y})");
 
             List<Vector3> path = pathfinding.FindWorldPath(spawnCell.x, spawnCell.y, x, y, targetIsFacility);
@@ -228,7 +229,7 @@ public class Testing : MonoBehaviour
                 return;
             }
 
-            SpawnTruck(path);
+            SpawnTruck(path, destination);
 
             if (path != null)
             {
@@ -258,10 +259,12 @@ public class Testing : MonoBehaviour
      * @brief instantiates the truck
      * @param path path for the truck to follow
      */
-    private void SpawnTruck(List<Vector3> path)
+    private void SpawnTruck(List<Vector3> path, Facility destination)
     {
         Truck truck = Instantiate(truckData.prefab, path[0], Quaternion.identity);
         truck.Init(truckData);
+        truck.Destination = destination;
+        truck.WasteCargo = testCargo;
         truck.SetPath(path);
         truck.OnArrived += HandleTruckArrived;
     }
@@ -272,7 +275,10 @@ public class Testing : MonoBehaviour
     private void HandleTruckArrived(Truck truck)
     {
         truck.OnArrived -= HandleTruckArrived;
-        Debug.Log("Truck arrived");
+        if (truck.Destination == null || truck.WasteCargo == null) return;
+
+        bool correct = truck.Destination.Accepts(truck.WasteCargo.wasteType);
+        Debug.Log($"{truck.WasteCargo.wasteName} → {truck.Destination.Data.displayName}: {(correct ? "CORRECT" : "WRONG")}");
         // TODO: return trips? or when modifying score
     }
 

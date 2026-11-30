@@ -38,4 +38,9 @@ public class Facility : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         HoverEnded?.Invoke(this);
     }
+
+    public bool Accepts(WasteType type)
+    {
+        return data.acceptedWaste.Contains(type);
+    }
 }

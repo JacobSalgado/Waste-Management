@@ -88,4 +88,14 @@ public class Truck : MonoBehaviour
         OnArrived?.Invoke(this);
         Destroy(gameObject);
     }
+
+    public WasteData WasteCargo
+    {
+        get; set;
+    }
+
+    public Facility Destination 
+    {
+        get; set;
+    }
 }

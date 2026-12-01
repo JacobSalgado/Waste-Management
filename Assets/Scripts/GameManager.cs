@@ -36,7 +36,7 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            Destroy(this);
+            Destroy(gameObject);
         }
     }
     private void Start()
@@ -48,7 +48,7 @@ public class GameManager : MonoBehaviour
     {
         if (isShiftActive)
         {
-            shiftTimeRemaining -= Time.deltaTime;
+            shiftTimeRemaining = Mathf.Max(0f, shiftTimeRemaining - Time.deltaTime);
             minutes = Mathf.FloorToInt(shiftTimeRemaining / 60);
             seconds = Mathf.FloorToInt(shiftTimeRemaining % 60);
 

@@ -23,6 +23,8 @@ public class FacilityTooltip : MonoBehaviour
 
     private void Awake()
     {
+        Debug.Log($"Tooltip Awake on '{name}'", this);
+
         canvasGroup = GetComponent<CanvasGroup>();
         rectTransform = (RectTransform)transform;
         cam = Camera.main;

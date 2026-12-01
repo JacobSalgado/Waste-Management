@@ -4,14 +4,44 @@ using UnityEngine;
 
 
 /// <summary>
-/// Allows the truck to follow a list of world-space waypoints, then destroys itself on arrivals
+/// Allows the truck to follow a list of world-space waypoints
 /// </summary>
+/// 
+
+public enum TruckState
+{ 
+    IDLE,
+    MOVING,
+    RETURNING
+}
+
 public class Truck : MonoBehaviour
 {
     [SerializeField] private TruckData data;
+    [SerializeField] private GameObject selectionIndicator; // highlight child object
+
+    private Vector2Int originCell;
 
     // FOR FUTURE SCRIPTS (currency amount, pickup logic, spawner) can listen for this
-    public event Action<Truck> OnArrived;
+    public event Action<Truck> ReachedTarget;
+
+    public Vector2Int OriginCell
+    {
+        get; private set;
+    }
+    public Vector2Int TargetCell
+    {
+        get; private set;
+    }
+    public Facility Destination
+    {
+        get; set;
+    }
+
+    public WasteData WasteCargo
+    {
+        get; set;
+    }
 
     private List<Vector3> waypoints;
     private int currentIndex;
@@ -21,9 +51,60 @@ public class Truck : MonoBehaviour
         get { return data; }
     }
 
-    public void Init(TruckData data)
+    public TruckState State
+    {
+        get; private set;
+    }
+
+    public void Init(TruckData data, Vector2Int originCell)
     {
         this.data = data;
+        OriginCell = originCell;
+        SetSelected(false);
+    }
+
+    /**
+     * @brief sends the truck somewhere. Can be called while truck is moving
+     */
+    public bool GoTo(Vector2Int cell, Facility destination)
+    {
+        Vector2Int start = GetRouteStartCell();
+        List<Vector3> path = Pathfinding.Instance.FindWorldPath(
+            start.x, start.y, cell.x, cell.y, destination != null);
+
+        if (path == null) return false;
+
+        waypoints = path;
+        currentIndex = 0;
+        TargetCell = cell;
+        Destination = destination;
+        if (cell == OriginCell && destination == null)
+            State = TruckState.RETURNING;
+        else
+            State = TruckState.MOVING;
+
+        return true;
+    }
+
+    /**
+     * @brief used for highlight indicator to show which truck is selected
+     */
+    public void SetSelected(bool selected)
+    {
+        if (selectionIndicator != null)
+            selectionIndicator.SetActive(selected);
+    }
+
+    private Vector2Int GetRouteStartCell()
+    {
+        Vector3 from;
+        if (waypoints != null) 
+            from = waypoints[currentIndex]; // if the truck is moving, plan from the waypoint it's driving toward
+        else
+            from = transform.position; // else plan from where it's currently positioned
+
+        Pathfinding.Instance.GetGrid().GetXY(from, out int x, out int y);
+        return new Vector2Int(x, y);
     }
 
     /**
@@ -48,18 +129,13 @@ public class Truck : MonoBehaviour
     {
         if (data == null)
             Debug.LogError($"{name} has no TruckData assigned", this);
+
+        State = TruckState.IDLE;
     }
 
     private void Update()
     {
         if (waypoints == null) return;
-
-        // walked off the end of the list
-        if (currentIndex >= waypoints.Count)
-        {
-            Arrive();
-            return;
-        }
 
         Vector3 target = waypoints[currentIndex];
         Vector3 toTarget = target - transform.position;
@@ -79,23 +155,12 @@ public class Truck : MonoBehaviour
         if (transform.position == target)
         {
             currentIndex++;
+            if (currentIndex >= waypoints.Count)
+            {
+                waypoints = null;
+                State = TruckState.IDLE;
+                ReachedTarget?.Invoke(this);
+            }
         }
-    }
-
-    private void Arrive()
-    {
-        waypoints = null;
-        OnArrived?.Invoke(this);
-        Destroy(gameObject);
-    }
-
-    public WasteData WasteCargo
-    {
-        get; set;
-    }
-
-    public Facility Destination 
-    {
-        get; set;
     }
 }

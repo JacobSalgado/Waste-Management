@@ -25,17 +25,6 @@ public class Testing : MonoBehaviour
     //[Header("Visuals")]
     //[SerializeField] private PathfindingVisual pathfindingVisual;
 
-    [Header("Trucks")]
-    [SerializeField] private TruckData truckData;
-    [SerializeField] private Vector2Int spawnCell = new Vector2Int(0, 0);
-    [SerializeField] private WasteData testCargo;
-
-    [Header("Input")]
-    [SerializeField] private InputAction leftMouseClick =
-        new InputAction("LeftClick", InputActionType.Button, "<Mouse>/leftButton");
-    [SerializeField] private InputAction mousePosition =
-        new InputAction("MousePosition", InputActionType.Value, "<Pointer>/position");
-
     [Header("Facility Info")]
     [SerializeField] private List<FacilityPlacement> facilityPlacements;
     [SerializeField] private Transform facilitiesParent; // empty object to hold all instantiated facilities
@@ -57,6 +46,8 @@ public class Testing : MonoBehaviour
     private readonly List<Facility> facilities = new List<Facility>();
     private readonly Dictionary<Vector2Int, Facility> facilitiesByCell = new Dictionary<Vector2Int, Facility>();
 
+    private bool gameStarted;
+
     private void Awake()
     {
         gridSpace.SetActive(false);
@@ -74,13 +65,17 @@ public class Testing : MonoBehaviour
 
     public void BeginGame()
     {
+        if (gameStarted) return;
+        gameStarted = true;
+
         Debug.Log("begin game function called!");
-        GameManager.Instance.StartShift();
         gridSpace.SetActive(true);
         CreateTileMapGrid();
         ApplyBarriers(); // sets what is and what isn't walkable on the tile
         PlaceFacilities(); // sets down locations of facilities. can be edited in inspector. need to create facility object and give it proper details
         //leftMouseClick.Enable();
+        TruckFleetManager.Instance.SpawnStartingTrucks(); // spawns available trucks
+        GameManager.Instance.StartShift(); // startshift last so the timer doesn't start early and so the map is ready before the shift can start
     }
 
     private void CreateTileMapGrid()
@@ -204,84 +199,6 @@ public class Testing : MonoBehaviour
         return corner + new Vector3(footprint.x * cellSize * 0.5f, footprint.y * cellSize * 0.5f, 0f);
     }
 
-    private void OnLeftClick(InputAction.CallbackContext context)
-    {
-        if (pathfinding == null) return;
-        if (!Pause.GameIsPaused)
-        {
-            if (Physics.Raycast(Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue()), out RaycastHit hit))
-                Debug.Log($"Ray hit: {hit.collider.name}");
-            else
-                Debug.Log("Ray hit nothing");
-
-            Vector3 worldPosition = GetMouseWorldPosition();
-            pathfinding.GetGrid().GetXY(worldPosition, out int x, out int y);
-            Vector2Int clickedCell = new Vector2Int(x, y);
-            bool targetIsFacility = facilitiesByCell.TryGetValue(clickedCell, out Facility destination);
-            Debug.Log($"world: {worldPosition} cell: ({x}, {y})");
-
-            List<Vector3> path = pathfinding.FindWorldPath(spawnCell.x, spawnCell.y, x, y, targetIsFacility);
-            Debug.Log($"path: {(path == null ? "null" : path.Count + " nodes")}");
-
-            if (path == null)
-            {
-                Debug.Log($"No path from {spawnCell} to ({x}, {y})");
-                return;
-            }
-
-            SpawnTruck(path, destination);
-
-            if (path != null)
-            {
-                for (int i = 0; i < path.Count - 1; i++)
-                {
-                    Debug.DrawLine(path[i], path[i + 1], Color.green, 5f);
-                }
-            }
-        }
-    }
-
-    private void GridControls()
-    { 
-        
-    }
-
-    private Vector3 GetMouseWorldPosition()
-    {
-        Vector2 screenPosition = Mouse.current.position.ReadValue();
-        Vector3 worldPosition = Camera.main.ScreenToWorldPoint(
-            new Vector3(screenPosition.x, screenPosition.y, -Camera.main.transform.position.z));
-        worldPosition.z = 0f;
-        return worldPosition;
-    }
-
-    /**
-     * @brief instantiates the truck
-     * @param path path for the truck to follow
-     */
-    private void SpawnTruck(List<Vector3> path, Facility destination)
-    {
-        Truck truck = Instantiate(truckData.prefab, path[0], Quaternion.identity);
-        truck.Init(truckData);
-        truck.Destination = destination;
-        truck.WasteCargo = testCargo;
-        truck.SetPath(path);
-        truck.OnArrived += HandleTruckArrived;
-    }
-
-    /**
-     * @brief calls OnArrived event from truck script
-     */
-    private void HandleTruckArrived(Truck truck)
-    {
-        truck.OnArrived -= HandleTruckArrived;
-        if (truck.Destination == null || truck.WasteCargo == null) return;
-
-        bool correct = truck.Destination.Accepts(truck.WasteCargo.wasteType);
-        Debug.Log($"{truck.WasteCargo.wasteName} → {truck.Destination.Data.displayName}: {(correct ? "CORRECT" : "WRONG")}");
-        // TODO: return trips? or when modifying score
-    }
-
     private void ApplyBarriers()
     {
         if (barrierTilemap == null) return;
@@ -306,17 +223,8 @@ public class Testing : MonoBehaviour
         timeRemaining.text = string.Format("Time Remaining: {0:00}:{1:00}", GameManager.Instance.minutes, GameManager.Instance.seconds);   
     }
 
-    private void OnEnable()
+    public bool TryGetFacility(Vector2Int cell, out Facility facility)
     {
-        leftMouseClick.Enable();
-        mousePosition.Enable();
-        leftMouseClick.performed += OnLeftClick;
-    }
-
-    private void OnDisable()
-    {
-        leftMouseClick.performed -= OnLeftClick;
-        leftMouseClick.Disable();
-        mousePosition.Disable();
+        return facilitiesByCell.TryGetValue(cell, out facility);
     }
 }

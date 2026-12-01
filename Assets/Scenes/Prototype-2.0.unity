@@ -20299,7 +20299,7 @@ CanvasGroup:
   m_Alpha: 1
   m_Interactable: 1
   m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
+  m_IgnoreParentGroups: 1
 --- !u!114 &326639853
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32329,6 +32329,7 @@ MonoBehaviour:
   gridHeight: 15
   truckData: {fileID: 11400000, guid: 5f0de9ca0a22f0f45a0354ed924a63d4, type: 2}
   spawnCell: {x: 0, y: 0}
+  testCargo: {fileID: 11400000, guid: 7b1b37ef7651cd34ca1688f4c56316f2, type: 2}
   leftMouseClick:
     m_Name: LeftClick
     m_Type: 1

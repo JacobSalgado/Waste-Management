@@ -13,7 +13,7 @@ public struct FacilityPlacement
     public Vector2Int cell;
 }
 
-public class Testing : MonoBehaviour
+public class MapManager : MonoBehaviour
 {
     private Pathfinding pathfinding;
 

@@ -28439,6 +28439,7 @@ GameObject:
   - component: {fileID: 1397362019}
   - component: {fileID: 1397362018}
   - component: {fileID: 1397362017}
+  - component: {fileID: 1397362020}
   m_Layer: 5
   m_Name: Facility POPUP
   m_TagString: Untagged
@@ -28517,6 +28518,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1397362015}
   m_CullTransparentMesh: 1
+--- !u!114 &1397362020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1397362015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dafecddd86a14b4a9c993d7c0d8fa14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeliveryFeedbackUI
+  titleText: {fileID: 39714747}
+  factText: {fileID: 1996841744}
+  testing: {fileID: 2085310102}
+  displaySeconds: 4
 --- !u!1 &1404867367
 GameObject:
   m_ObjectHideFlags: 0
@@ -32768,8 +32785,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b4065854adb36a4fa2236e76cc95ee7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TruckFleetManager
-  startingTruck: {fileID: 11400000, guid: 5f0de9ca0a22f0f45a0354ed924a63d4, type: 2}
-  startingTruckCount: 2
+  startingTrucks:
+  - {fileID: 11400000, guid: 5f0de9ca0a22f0f45a0354ed924a63d4, type: 2}
+  - {fileID: 0}
   maxTrucks: 5
   originCells:
   - {x: 0, y: 0}

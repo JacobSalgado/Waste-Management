@@ -18,14 +18,13 @@ public class TruckFleetManager : MonoBehaviour
     public static event Action<WasteData, Facility, bool> OnDelivery;
 
     [Header("Fleet")]
-    [SerializeField] private TruckData startingTruck;
-    [SerializeField] private int startingTruckCount = 2;
+    [SerializeField] private List<TruckData> startingTrucks = new List<TruckData>();
     [SerializeField] private int maxTrucks = 5;
     [SerializeField] private List<Vector2Int> originCells = new List<Vector2Int>();
     [SerializeField] private WasteData testCargo;
 
     [Header("References")]
-    [SerializeField] private Testing testing;
+    [SerializeField] private MapManager testing;
 
     [Header("Input")]
     [SerializeField] private InputAction leftMouseClick =
@@ -61,8 +60,8 @@ public class TruckFleetManager : MonoBehaviour
 
     public void SpawnStartingTrucks()
     {
-        for (int i = 0; i < startingTruckCount; i++)
-            TrySpawnTruck(startingTruck);
+        foreach (TruckData data in startingTrucks)
+            TrySpawnTruck(data);
     }
 
     public bool TrySpawnTruck(TruckData data)

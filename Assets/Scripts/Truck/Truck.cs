@@ -20,6 +20,10 @@ public class Truck : MonoBehaviour
     [SerializeField] private TruckData data;
     [SerializeField] private GameObject selectionIndicator; // highlight child object
 
+    [Header("Movement")]
+    [SerializeField] private float moveSpeed;
+    [SerializeField] private float turnSpeed;
+
     private Vector2Int originCell;
 
     // FOR FUTURE SCRIPTS (currency amount, pickup logic, spawner) can listen for this
@@ -59,6 +63,8 @@ public class Truck : MonoBehaviour
     public void Init(TruckData data, Vector2Int originCell)
     {
         this.data = data;
+        moveSpeed = data.moveSpeed;
+        turnSpeed = data.turnSpeed;
         OriginCell = originCell;
         SetSelected(false);
     }
@@ -145,12 +151,12 @@ public class Truck : MonoBehaviour
         {
             Quaternion targetRotation = GridSpace.FacingRotation(toTarget);
             transform.rotation = Quaternion.RotateTowards(
-                transform.rotation, targetRotation, Data.turnSpeed * Time.deltaTime);
+                transform.rotation, targetRotation, turnSpeed * Time.deltaTime);
 
         }
 
         // MoveTowards never overshoots, and Time.deltaTime makes speed frame-rate independent.
-        transform.position = Vector3.MoveTowards(transform.position, target, Data.moveSpeed * Time.deltaTime);
+        transform.position = Vector3.MoveTowards(transform.position, target, moveSpeed * Time.deltaTime);
 
         if (transform.position == target)
         {
@@ -162,5 +168,31 @@ public class Truck : MonoBehaviour
                 ReachedTarget?.Invoke(this);
             }
         }
+    }
+
+    public float getMoveSpeed()
+    {
+        return moveSpeed;
+    }
+
+    public float getTurnSpeed()
+    {
+        return turnSpeed;
+    }
+
+    private void setMoveSpeed(float newMoveSpeed)
+    {
+        moveSpeed = newMoveSpeed;
+    }
+
+    private void setTurnSpeed(float newTurnSpeed)
+    {
+        turnSpeed = newTurnSpeed;
+    }
+
+    // for upgrades later
+    public void upgradeSpeed(float multiplier)
+    {
+        moveSpeed *= multiplier;
     }
 }

@@ -6,9 +6,10 @@ public class DeliveryFeedbackUI : MonoBehaviour
     [Header("UI Text Components")]
     [SerializeField] private TextMeshProUGUI titleText;
     [SerializeField] private TextMeshProUGUI factText;
+    //[SerializeField] private Gradient colorGradient;
 
     [Header("References")]
-    [SerializeField] private Testing testing;
+    [SerializeField] private MapManager testing;
 
     [Header("Display Timer")]
     [SerializeField] private float displaySeconds = 4f; // how long the popup stays on the screen
@@ -47,6 +48,8 @@ public class DeliveryFeedbackUI : MonoBehaviour
         if (correct)
         {
             titleText.text = "Correct!";
+            titleText.color = Color.green;
+            factText.text = $"{waste.wasteName} belongs at the {facility.Data.displayName}.\n{waste.fact}";
         }
         else
         {
@@ -58,6 +61,7 @@ public class DeliveryFeedbackUI : MonoBehaviour
                 facilityLocationName = "another facility";
 
             titleText.text = "Wrong Facility!";
+            titleText.color = Color.red;
             factText.text = $"{waste.wasteName} is {waste.wasteType} waste. It belongs at the {facilityLocationName}.\n{waste.fact}";
         }
         canvasGroup.alpha = 1f;     // show

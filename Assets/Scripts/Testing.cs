@@ -227,4 +227,11 @@ public class Testing : MonoBehaviour
     {
         return facilitiesByCell.TryGetValue(cell, out facility);
     }
+
+    public Facility FindFacilityFor(WasteType type)
+    {
+        foreach (Facility facility in facilities)
+            if (facility.Accepts(type)) return facility;
+        return null;
+    }
 }

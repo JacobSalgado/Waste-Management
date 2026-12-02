@@ -6,6 +6,8 @@ public enum WasteType
     Organic,
     Recyclable,
     Hazardous,
+    Electronic,
+    Bulky,
     Other
 }
 
@@ -18,6 +20,7 @@ public class WasteData : ScriptableObject
     public Sprite wasteIcon;
     public WasteType wasteType;
     public float wasteLifetime;
+    [TextArea] public string fact;
 
 }
 

@@ -10,11 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2f965d9bf054aac46b43db451a098265, type: 3}
-  m_Name: EfW Facility
+  m_Name: Composting_Facility_Data4
   m_EditorClassIdentifier: Assembly-CSharp::FacilityData
-  displayName: Energy-from-Waste (EfW) Facility
-  description: A plant that converts non-recyclable waste materials into usuable
-    energy, typically in the form of electricity or heat
+  displayName: Composting Facility
+  description: Breaks donw food scraps and yard waste into nutrient-rich compost
   acceptedWaste: 00000000
   prefab: {fileID: 4628015560601045738, guid: 413c3de18b4029143bc661e479ff9877, type: 3}
   footprint: {x: 1, y: 1}

@@ -27,10 +27,7 @@ public class UIManager : MonoBehaviour
 
     private void Awake()
     {
-        ApplyLayout();
-
         welcomePanel.SetActive(true);
-
         gameUI.SetActive(false);
         facilityFact.SetActive(false);
 
@@ -41,11 +38,14 @@ public class UIManager : MonoBehaviour
     {
         welcomePanel.SetActive(false);
         directionsPanel.SetActive(true);
-
     }
 
+    /// <summary>
+    /// Entering the game screen with all the proper UI and gameplay
+    /// </summary>
     public void ContinueToGame()
     {
+        ApplyLayout();
         directionsPanel.SetActive(false);
         gameUI.SetActive(true);
         Time.timeScale = 1f;

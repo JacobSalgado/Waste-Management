@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8906421998421057915}
   - component: {fileID: 5018779990540609617}
   m_Layer: 0
-  m_Name: TSDF_Prefab
+  m_Name: EWaste_facility_prefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -114,7 +114,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: fac6997ebfb39364db1173ae4a1c49e6, type: 2}
+  - {fileID: 2100000, guid: 3441f6441092d3c459a48c3c48ea63c6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

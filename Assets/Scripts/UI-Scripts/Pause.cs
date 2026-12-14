@@ -6,9 +6,12 @@ public class Pause : MonoBehaviour
 {
     public static bool GameIsPaused = false;
 
-    public GameObject pauseMenuUI;
-
     public InputAction pauseButton;
+
+    [Header("Menu stuff")]
+    [SerializeField] private GameObject pauseMenuUI;
+    [SerializeField] private GameObject controlsUI;
+    [SerializeField] private GameObject facilityGuideUI;
 
     private string startMenuScene = "Menu";
 
@@ -47,14 +50,29 @@ public class Pause : MonoBehaviour
         GameIsPaused = true;
     }
 
-    public void LoadMenu()
+    public void LoadControlsMenu()
     {
         Debug.Log("LOADING MENU...");
+        controlsUI.SetActive(true);
+        pauseMenuUI.SetActive(false);
+    }
+
+    public void LoadGuideMenu()
+    {
+        facilityGuideUI.SetActive(true);
+        pauseMenuUI.SetActive(false);
     }
 
     public void QuitGame()
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(startMenuScene);
+    }
+
+    public void PauseBackButton()
+    {
+        pauseMenuUI.SetActive(true);
+        facilityGuideUI.SetActive(false);
+        controlsUI.SetActive(false);
     }
 }

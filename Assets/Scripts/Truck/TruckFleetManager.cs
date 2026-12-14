@@ -77,7 +77,10 @@ public class TruckFleetManager : MonoBehaviour
 
         Truck truck = Instantiate(data.prefab, position, GridSpace.Upright);
         truck.Init(data, origin);
+
+        // TODO: this will have to be moved when waste spawns from timer
         truck.WasteCargo = testCargo;
+
         truck.ReachedTarget += HandleReachedTarget;
         trucks.Add(truck);
         return true;

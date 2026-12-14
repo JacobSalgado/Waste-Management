@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2eb63a2008d77224e8f9797d741a9b6b, type: 3}
   m_Name: BasicTruck
   m_EditorClassIdentifier: Assembly-CSharp::TruckData
-  displayName: 
+  displayName: Basic Truck
   moveSpeed: 20
   turnSpeed: 540
   cost: 0
   icon: {fileID: 0}
-  prefab: {fileID: 0}
+  prefab: {fileID: -8151074256870423736, guid: 647508f49176aa744a9c5eda586a3b09, type: 3}

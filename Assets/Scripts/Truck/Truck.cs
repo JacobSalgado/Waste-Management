@@ -24,6 +24,8 @@ public class Truck : MonoBehaviour
     [SerializeField] private float moveSpeed;
     [SerializeField] private float turnSpeed;
 
+    private WasteData wasteCargo;
+
     private Vector2Int originCell;
 
     // FOR FUTURE SCRIPTS (currency amount, pickup logic, spawner) can listen for this

@@ -1,9 +1,13 @@
 using UnityEngine;
+using System;
 using System.Collections.Generic;
 
 public class WasteManager : MonoBehaviour
 {
     public static WasteManager Instance { get; private set; }
+
+    public event Action OnWasteListChanged;
+
     [SerializeField] private List<WasteData> possibleWasteTypes = new List<WasteData>();
     public List<ActiveWasteInstance> wasteList = new List<ActiveWasteInstance>();
 
@@ -15,7 +19,7 @@ public class WasteManager : MonoBehaviour
 
     public void Start()
     {
-        
+        OnWasteListChanged?.Invoke();
     }
     private void Awake()
     {
@@ -54,6 +58,38 @@ public class WasteManager : MonoBehaviour
     public void AddWasteObjectToList(WasteData wasteData)
     {
         wasteList.Add(new ActiveWasteInstance(wasteData));
+
+        OnWasteListChanged?.Invoke();
+    }
+
+    public bool TransferWaste(int wasteId, Truck truck)
+    {
+        if(truck == null || truck.HasCargo)
+        {
+            Debug.LogWarning("Truck reference is null or full. Cannot transfer waste.");
+            return false;
+        }
+
+        ActiveWasteInstance wasteToTransfer = wasteList.Find(waste => waste.ID == wasteId);
+
+        if (wasteToTransfer == null)
+        {
+            Debug.LogWarning($"Waste with ID {wasteId} not found in the inventory.");
+            return false;
+        }
+
+        if(!truck.TryLoadCargo(wasteToTransfer))
+        {
+            Debug.LogWarning("Truck could not load the waste. It might be full or not ready.");
+            return false;
+        }
+        
+        wasteList.Remove(wasteToTransfer);
+
+        OnWasteListChanged?.Invoke();
+
+        Debug.Log($"Waste with ID {wasteId} transferred to truck.");
+        return true;
     }
 
     private void HandleExpiredWaste(int index)
@@ -61,6 +97,7 @@ public class WasteManager : MonoBehaviour
         ActiveWasteInstance expiredWaste = wasteList[index];
     
         wasteList.RemoveAt(index);
+        OnWasteListChanged?.Invoke();
     }
 
     public void CalculateSpawnInterval()
@@ -71,7 +108,7 @@ public class WasteManager : MonoBehaviour
     }
     private void SpawnWaste()
     {
-        WasteData randomWaste = possibleWasteTypes[Random.Range(0, possibleWasteTypes.Count)];
+        WasteData randomWaste = possibleWasteTypes[UnityEngine.Random.Range(0, possibleWasteTypes.Count)];
         AddWasteObjectToList(randomWaste);
     }
 }

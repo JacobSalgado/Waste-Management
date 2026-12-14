@@ -21,7 +21,6 @@ public class TruckFleetManager : MonoBehaviour
     [SerializeField] private List<TruckData> startingTrucks = new List<TruckData>();
     [SerializeField] private int maxTrucks = 5;
     [SerializeField] private List<Vector2Int> originCells = new List<Vector2Int>();
-    [SerializeField] private WasteData testCargo;
 
     [Header("References")]
     [SerializeField] private MapManager testing;
@@ -34,6 +33,8 @@ public class TruckFleetManager : MonoBehaviour
 
     private readonly List<Truck> trucks = new List<Truck>();
     private Truck selectedTruck;
+
+    public Truck SelectedTruck => selectedTruck;
 
     public int TruckCount()
     {
@@ -79,7 +80,6 @@ public class TruckFleetManager : MonoBehaviour
         truck.Init(data, origin);
 
         // TODO: this will have to be moved when waste spawns from timer
-        truck.WasteCargo = testCargo;
 
         truck.ReachedTarget += HandleReachedTarget;
         trucks.Add(truck);
@@ -131,22 +131,48 @@ public class TruckFleetManager : MonoBehaviour
             selectedTruck.SetSelected(true);
     }
 
+    public bool TryLoadWast(int wasteId)
+    {
+        if (selectedTruck == null)
+        {
+            Debug.LogWarning("No truck selected. Cannot load waste.");
+            return false;
+        }
+
+        if(selectedTruck.HasCargo)
+        {
+            Debug.LogWarning("Selected truck already has cargo. Cannot load waste.");
+            return false;
+        }
+
+        if(selectedTruck.State != TruckState.IDLE || selectedTruck.TargetCell != selectedTruck.OriginCell)
+        {
+            Debug.LogWarning("Selected truck is not idle. Cannot load waste.");
+            return false;
+        }
+
+        return WasteManager.Instance.TransferWaste(wasteId, selectedTruck);
+    }
     private void HandleReachedTarget(Truck truck)
     {
         if (truck.Destination != null)
         {
-            if (truck.WasteCargo != null)
+            if (truck.HasCargo)
             {
-                bool correct = truck.Destination.Accepts(truck.WasteCargo.wasteType);
-                Debug.Log($"{truck.WasteCargo.wasteName} → {truck.Destination.Data.displayName}: {(correct ? "CORRECT" : "WRONG")}");
-                OnDelivery?.Invoke(truck.WasteCargo, truck.Destination, correct);
-                truck.WasteCargo = null;
+                ActiveWasteInstance cargo = truck.UnloadCargo();
+                WasteData wasteData = cargo.wasteData;
+                bool correct = truck.Destination.Accepts(wasteData.wasteType);
+
+                Debug.Log($"{wasteData.wasteName} → " + $"{truck.Destination.Data.displayName}: " + $"{(correct ? "CORRECT" : "WRONG")}");
+
+                OnDelivery?.Invoke(cargo.wasteData, truck.Destination, correct);
             }
+
             truck.GoTo(truck.OriginCell, null); // go back to the original spot
         }
         else if (truck.TargetCell == truck.OriginCell) // truck is back in origin location
         {
-            truck.WasteCargo = testCargo; // temporary 
+            Debug.Log("Truck is back at origin cell. Ready for new assignment.");
         }
     }
 

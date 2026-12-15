@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2f965d9bf054aac46b43db451a098265, type: 3}
-  m_Name: EWaste_Facility_Data
+  m_Name: Bulky_Facility_Data
   m_EditorClassIdentifier: Assembly-CSharp::FacilityData
-  displayName: Electronics Recycling Facility
-  description: Dismantles old electronics to recover valuable metals and safely remove
-    toxic components
+  displayName: Bulk Drop-off / Transfer Station
+  description: Collects bulky items, then consolidates them for transport. Shortens
+    truck trips to distant facilities
   acceptedWaste: 03000000
-  prefab: {fileID: 0}
+  prefab: {fileID: 5018779990540609617, guid: 06cbbe828db681e4497595af1404c44b, type: 3}
   footprint: {x: 1, y: 1}
   dockOffset: {x: 0, y: 0}

@@ -17,7 +17,6 @@ public class UIManager : MonoBehaviour
     [Header("Gameplay UI")]
     [SerializeField] private Camera mapCamera;
     [SerializeField] private GameObject gameUI;
-    [SerializeField] private GameObject facilityFact;
     [SerializeField] private RectTransform leftPanel;
     [SerializeField] private RectTransform topBar;
 
@@ -29,7 +28,6 @@ public class UIManager : MonoBehaviour
     {
         welcomePanel.SetActive(true);
         gameUI.SetActive(false);
-        facilityFact.SetActive(false);
 
         Time.timeScale = 0f;
     }

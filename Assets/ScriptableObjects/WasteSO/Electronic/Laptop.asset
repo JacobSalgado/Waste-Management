@@ -16,5 +16,5 @@ MonoBehaviour:
   wasteName: Laptop
   wasteIcon: {fileID: 0}
   wasteType: 2
-  wasteLifetime: 0
+  wasteLifetime: 17
   fact: 

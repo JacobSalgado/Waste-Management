@@ -16,5 +16,5 @@ MonoBehaviour:
   wasteName: Motor Oil
   wasteIcon: {fileID: 0}
   wasteType: 1
-  wasteLifetime: 0
+  wasteLifetime: 15
   fact: 

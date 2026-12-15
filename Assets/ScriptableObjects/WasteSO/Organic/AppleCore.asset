@@ -16,5 +16,5 @@ MonoBehaviour:
   wasteName: Apple Core
   wasteIcon: {fileID: 21300000, guid: 432942616f208aa42892dd0381f65a2e, type: 3}
   wasteType: 0
-  wasteLifetime: 120
+  wasteLifetime: 18
   fact: 

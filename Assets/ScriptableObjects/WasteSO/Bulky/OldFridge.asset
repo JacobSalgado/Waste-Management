@@ -16,5 +16,5 @@ MonoBehaviour:
   wasteName: Old Fridge
   wasteIcon: {fileID: 0}
   wasteType: 3
-  wasteLifetime: 0
+  wasteLifetime: 15
   fact: 

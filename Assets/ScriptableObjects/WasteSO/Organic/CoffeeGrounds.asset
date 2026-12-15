@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: CoffeeGrounds
   m_EditorClassIdentifier: Assembly-CSharp::WasteData
   wasteID: 
-  wasteName: Banana
+  wasteName: Coffee Grounds
   wasteIcon: {fileID: 0}
   wasteType: 0
-  wasteLifetime: 120
+  wasteLifetime: 20
   fact: 

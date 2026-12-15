@@ -16,5 +16,5 @@ MonoBehaviour:
   wasteName: Eggshells
   wasteIcon: {fileID: 0}
   wasteType: 0
-  wasteLifetime: 0
+  wasteLifetime: 15
   fact: 

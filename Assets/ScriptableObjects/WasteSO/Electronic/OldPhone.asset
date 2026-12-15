@@ -16,5 +16,5 @@ MonoBehaviour:
   wasteName: Old Phone
   wasteIcon: {fileID: 0}
   wasteType: 2
-  wasteLifetime: 0
+  wasteLifetime: 20
   fact: 

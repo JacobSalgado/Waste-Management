@@ -24,7 +24,7 @@ public class Truck : MonoBehaviour
     [SerializeField] private float moveSpeed;
     [SerializeField] private float turnSpeed;
 
-    private WasteData wasteCargo;
+    private ActiveWasteInstance wasteCargo;
 
     private Vector2Int originCell;
 
@@ -44,10 +44,12 @@ public class Truck : MonoBehaviour
         get; set;
     }
 
-    public WasteData WasteCargo
+    public ActiveWasteInstance WasteCargo
     {
-        get; set;
+        get { return wasteCargo; }
     }
+
+    public bool HasCargo => wasteCargo != null;
 
     private List<Vector3> waypoints;
     private int currentIndex;
@@ -196,5 +198,32 @@ public class Truck : MonoBehaviour
     public void upgradeSpeed(float multiplier)
     {
         moveSpeed *= multiplier;
+    }
+
+    public bool TryLoadCargo(ActiveWasteInstance waste)
+    {
+        if (waste == null || HasCargo)
+            return false;
+        if(State != TruckState.IDLE || TargetCell != OriginCell)
+            return false;
+        wasteCargo = waste;
+
+        Debug.Log($"Truck loaded with waste ID: {waste.ID}");
+
+        return true;
+    }
+    public ActiveWasteInstance UnloadCargo()
+    {
+        if (!HasCargo)
+        {
+            Debug.LogWarning("Truck has no cargo to unload.");
+            return null;
+        }
+
+        ActiveWasteInstance waste = wasteCargo;
+
+        wasteCargo = null;
+        Debug.Log($"Truck unloaded waste ID: {waste.ID}");
+        return waste;
     }
 }

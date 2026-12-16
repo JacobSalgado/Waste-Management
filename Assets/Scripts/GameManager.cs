@@ -3,13 +3,25 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-
+public enum LetterGrade
+{
+    F,
+    D,
+    C,
+    B,
+    A
+}
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance{get; private set; }
 
     [Header("Economy")]
     [SerializeField] private int playerMoney = 500000;
+
+    [Header("Scoring")]
+    [SerializeField] private int correctDeliveryReward = 100;
+    [SerializeField] private int incorrectDeliveryPenalty = 50;
+    public int CurrentScore {get; private set; }
 
     [Header("Shift Management")]
     public float shiftDuration = 300f;
@@ -105,6 +117,34 @@ public class GameManager : MonoBehaviour
     public void AddMoney(int amount)
     {
         playerMoney += amount;
+    }
+
+    public void ProcessDeliveryResult(bool isCorrect)
+    {
+        if (isCorrect)
+        {
+            CurrentScore += correctDeliveryReward;
+            Debug.Log($"Correct delivery! Score increased by {correctDeliveryReward}. Current Score: {CurrentScore}");
+        }
+        else
+        {
+            CurrentScore -= incorrectDeliveryPenalty;
+            Debug.Log($"Incorrect delivery! Score decreased by {incorrectDeliveryPenalty}. Current Score: {CurrentScore}");
+        }
+    }
+
+    public LetterGrade GetLetterGrade()
+    {
+        if (CurrentScore >= 400)
+            return LetterGrade.A;
+        else if (CurrentScore >= 300)
+            return LetterGrade.B;
+        else if (CurrentScore >= 200)
+            return LetterGrade.C;
+        else if (CurrentScore >= 100)
+            return LetterGrade.D;
+        else
+            return LetterGrade.F;
     }
 
     private void TriggerGameOver()

@@ -166,6 +166,7 @@ public class TruckFleetManager : MonoBehaviour
                 ActiveWasteInstance cargo = truck.UnloadCargo();
                 WasteData wasteData = cargo.wasteData;
                 bool correct = truck.Destination.Accepts(wasteData.wasteType);
+                GameManager.Instance.ProcessDeliveryResult(correct);
 
                 Debug.Log($"{wasteData.wasteName} → " + $"{truck.Destination.Data.displayName}: " + $"{(correct ? "CORRECT" : "WRONG")}");
 

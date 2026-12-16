@@ -9,6 +9,7 @@ public class WasteItemUI : MonoBehaviour
     [SerializeField] private TMP_Text wasteName;
     [SerializeField] private Button button;
     [SerializeField] private Image background;
+    [SerializeField] private Image wasteIcon;
 
     private ActiveWasteInstance wasteInstance;
     private Action<ActiveWasteInstance> onSelected;
@@ -21,6 +22,11 @@ public class WasteItemUI : MonoBehaviour
         onSelected = selectionCallback;
 
         wasteName.text = wasteInstance.wasteData.wasteName;
+
+        Sprite icon = wasteInstance.wasteData.wasteIcon;
+        wasteIcon.sprite = icon;
+        wasteIcon.preserveAspect = true; // keeps the icons from stretching
+        wasteIcon.enabled = icon != null; 
 
         button.onClick.RemoveAllListeners();
         button.onClick.AddListener(SelectWaste);

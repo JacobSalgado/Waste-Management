@@ -210,4 +210,28 @@ public class TruckFleetManager : MonoBehaviour
         leftMouseClick.Disable();
         mousePosition.Disable();
     } 
+
+    public bool TryPurchaseTruck(TruckData truckData, int cost)
+    {
+        if (!CanAddTruck())
+        {
+            Debug.LogWarning("Cannot purchase truck. Fleet is full.");
+            return false;
+        }
+
+        if (!GameManager.Instance.TrySpendMoney(cost))
+        {
+            Debug.LogWarning("Not enough money to purchase truck.");
+            return false;
+        }
+
+        if (TrySpawnTruck(truckData))
+        {
+            Debug.Log($"Purchased {truckData.name} for ${cost}.");
+            return true;
+        }
+
+        GameManager.Instance.AddMoney(cost);
+        return false;
+    }
 }

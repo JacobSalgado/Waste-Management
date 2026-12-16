@@ -21,7 +21,8 @@ public class GameManager : MonoBehaviour
     [Header("Scoring")]
     [SerializeField] private int correctDeliveryReward = 100;
     [SerializeField] private int incorrectDeliveryPenalty = 50;
-    public int CurrentScore {get; private set; }
+    [SerializeField] private int currentScore = 0;
+    public int CurrentScore => currentScore;
 
     [Header("Shift Management")]
     public float shiftDuration = 300f;
@@ -76,6 +77,7 @@ public class GameManager : MonoBehaviour
         currentShift++;
         shiftTimeRemaining = shiftDuration;
         isShiftActive = true;
+        currentScore = 0;
         WasteManager.Instance.CalculateSpawnInterval();
 
         Debug.Log($"Shift {currentShift} started. Duration: {shiftDuration} seconds.");
@@ -123,12 +125,12 @@ public class GameManager : MonoBehaviour
     {
         if (isCorrect)
         {
-            CurrentScore += correctDeliveryReward;
+            currentScore += correctDeliveryReward;
             Debug.Log($"Correct delivery! Score increased by {correctDeliveryReward}. Current Score: {CurrentScore}");
         }
         else
         {
-            CurrentScore -= incorrectDeliveryPenalty;
+            currentScore -= incorrectDeliveryPenalty;
             Debug.Log($"Incorrect delivery! Score decreased by {incorrectDeliveryPenalty}. Current Score: {CurrentScore}");
         }
     }

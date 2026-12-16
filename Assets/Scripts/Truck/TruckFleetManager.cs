@@ -138,6 +138,10 @@ public class TruckFleetManager : MonoBehaviour
             Debug.LogWarning("No truck selected. Cannot load waste.");
             return false;
         }
+        Debug.Log($"Selected truck: {selectedTruck.name}");
+        Debug.Log($"HasCargo: {selectedTruck.HasCargo}");
+        Debug.Log($"WasteCargo: {selectedTruck.WasteCargo}");
+        Debug.Log($"Cargo ID: {selectedTruck.WasteCargo?.ID}");
 
         if(selectedTruck.HasCargo)
         {

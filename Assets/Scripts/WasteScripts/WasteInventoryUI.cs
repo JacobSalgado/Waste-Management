@@ -54,7 +54,7 @@ public class WasteInventoryUI : MonoBehaviour
 
         foreach (WasteItemUI item in spawnedItems)
         {
-            
+            item.SetSelected(item.WasteInstance == selectedWaste);
         }
 
         Debug.Log($"Selected waste ID: {waste.ID}");
@@ -62,17 +62,19 @@ public class WasteInventoryUI : MonoBehaviour
 
     public void LoadSelectedWaste()
     {
-        if (selectedWaste == null || targetTruck == null)
+        Debug.Log("Attempting to load selected waste onto truck...");
+        if (selectedWaste == null)
+        {
+            Debug.LogWarning("No waste selected!");
             return;
-        bool transferred = WasteManager.Instance.TransferWaste(selectedWaste.ID, targetTruck);
-        if(transferred)
-        {
-            Debug.Log($"Waste ID {selectedWaste.ID} loaded onto truck.");
-            selectedWaste = null;
         }
-        else
+
+        bool transferred = TruckFleetManager.Instance.TryLoadWast(selectedWaste.ID);
+
+        if (transferred)
         {
-            Debug.LogWarning($"Failed to load waste ID {selectedWaste.ID} onto truck.");
+            Debug.Log($"Successfully loaded waste ID: {selectedWaste.ID}");
+            selectedWaste = null;
         }
     }
 }

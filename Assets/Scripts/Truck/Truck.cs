@@ -24,7 +24,7 @@ public class Truck : MonoBehaviour
     [SerializeField] private float moveSpeed;
     [SerializeField] private float turnSpeed;
 
-    private ActiveWasteInstance wasteCargo;
+    [SerializeField] private ActiveWasteInstance wasteCargo;
 
     private Vector2Int originCell;
 
@@ -69,7 +69,13 @@ public class Truck : MonoBehaviour
         this.data = data;
         moveSpeed = data.moveSpeed;
         turnSpeed = data.turnSpeed;
+
         OriginCell = originCell;
+        TargetCell = originCell;
+
+        State = TruckState.IDLE;
+        wasteCargo = null;
+
         SetSelected(false);
     }
 

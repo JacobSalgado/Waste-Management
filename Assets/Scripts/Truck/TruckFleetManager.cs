@@ -138,6 +138,10 @@ public class TruckFleetManager : MonoBehaviour
             Debug.LogWarning("No truck selected. Cannot load waste.");
             return false;
         }
+        Debug.Log($"Selected truck: {selectedTruck.name}");
+        Debug.Log($"HasCargo: {selectedTruck.HasCargo}");
+        Debug.Log($"WasteCargo: {selectedTruck.WasteCargo}");
+        Debug.Log($"Cargo ID: {selectedTruck.WasteCargo?.ID}");
 
         if(selectedTruck.HasCargo)
         {
@@ -162,6 +166,7 @@ public class TruckFleetManager : MonoBehaviour
                 ActiveWasteInstance cargo = truck.UnloadCargo();
                 WasteData wasteData = cargo.wasteData;
                 bool correct = truck.Destination.Accepts(wasteData.wasteType);
+                GameManager.Instance.ProcessDeliveryResult(correct);
 
                 Debug.Log($"{wasteData.wasteName} → " + $"{truck.Destination.Data.displayName}: " + $"{(correct ? "CORRECT" : "WRONG")}");
 
@@ -205,4 +210,28 @@ public class TruckFleetManager : MonoBehaviour
         leftMouseClick.Disable();
         mousePosition.Disable();
     } 
+
+    public bool TryPurchaseTruck(TruckData truckData, int cost)
+    {
+        if (!CanAddTruck())
+        {
+            Debug.LogWarning("Cannot purchase truck. Fleet is full.");
+            return false;
+        }
+
+        if (!GameManager.Instance.TrySpendMoney(cost))
+        {
+            Debug.LogWarning("Not enough money to purchase truck.");
+            return false;
+        }
+
+        if (TrySpawnTruck(truckData))
+        {
+            Debug.Log($"Purchased {truckData.name} for ${cost}.");
+            return true;
+        }
+
+        GameManager.Instance.AddMoney(cost);
+        return false;
+    }
 }

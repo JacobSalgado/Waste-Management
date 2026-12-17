@@ -39,6 +39,8 @@ public class MapManager : MonoBehaviour
 
     [Header("Gameplay UI")]
     [SerializeField] private TextMeshProUGUI timeRemaining;
+    [SerializeField] private TextMeshProUGUI currentScore;
+    [SerializeField] private TextMeshProUGUI currencyAmount;
 
     [SerializeField] private GameObject gridSpace; // contains all the visual tiles of the map
     private readonly HashSet<Vector2Int> presetBarriers = new HashSet<Vector2Int>();
@@ -220,7 +222,9 @@ public class MapManager : MonoBehaviour
 
     private void GameplayUI()
     {
-        timeRemaining.text = string.Format("Time Remaining: {0:00}:{1:00}", GameManager.Instance.minutes, GameManager.Instance.seconds);   
+        timeRemaining.text = string.Format("{0:00}:{1:00}", GameManager.Instance.minutes, GameManager.Instance.seconds);
+        currencyAmount.text = string.Format("${0:n0}", GameManager.Instance.PlayerMoney);
+        currentScore.text = string.Format("Score: " + GameManager.Instance.CurrentScore);
     }
 
     public bool TryGetFacility(Vector2Int cell, out Facility facility)

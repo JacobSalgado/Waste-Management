@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WasteData
   wasteID: 
   wasteName: Tires
-  wasteIcon: {fileID: 0}
+  wasteIcon: {fileID: 21300000, guid: dd1bdb48788e6de429c5b7ade0795f5e, type: 3}
   wasteType: 3
   wasteLifetime: 16
   fact: 

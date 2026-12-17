@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Household Hazardous Waste (HHW) Facility
   description: Safely handles toxic, flammable, and corrosive materials like paint,
     motor oil, and batteries.
-  acceptedWaste: 02000000
+  acceptedWaste: 01000000
   prefab: {fileID: 5018779990540609617, guid: 870f7157206e9ee48a98c5d7d99aac21, type: 3}
   footprint: {x: 1, y: 1}
   dockOffset: {x: 0, y: 0}

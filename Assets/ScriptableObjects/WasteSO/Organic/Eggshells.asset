@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WasteData
   wasteID: 
   wasteName: Eggshells
-  wasteIcon: {fileID: 0}
+  wasteIcon: {fileID: 21300000, guid: 361d04b2958485b439f5b604bba44a18, type: 3}
   wasteType: 0
   wasteLifetime: 15
   fact: 

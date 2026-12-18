@@ -16,5 +16,5 @@ MonoBehaviour:
   wasteName: Keyboard
   wasteIcon: {fileID: 21300000, guid: baddeae50e464904ab6f0e6cf804176f, type: 3}
   wasteType: 2
-  wasteLifetime: 18
+  wasteLifetime: 45
   fact: 

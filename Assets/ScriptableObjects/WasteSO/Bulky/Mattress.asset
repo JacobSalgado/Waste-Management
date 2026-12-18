@@ -16,5 +16,5 @@ MonoBehaviour:
   wasteName: Mattress
   wasteIcon: {fileID: 21300000, guid: 0b88975569a5c20469662c50e2521f8c, type: 3}
   wasteType: 3
-  wasteLifetime: 15
+  wasteLifetime: 25
   fact: 

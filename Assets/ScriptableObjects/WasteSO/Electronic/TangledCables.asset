@@ -16,5 +16,5 @@ MonoBehaviour:
   wasteName: Tangled Cables
   wasteIcon: {fileID: 21300000, guid: 9e36bd691fbcb9d4fb6ced5290804b2f, type: 3}
   wasteType: 2
-  wasteLifetime: 15
+  wasteLifetime: 45
   fact: 

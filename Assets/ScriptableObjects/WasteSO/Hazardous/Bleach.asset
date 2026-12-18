@@ -16,5 +16,5 @@ MonoBehaviour:
   wasteName: Bleach
   wasteIcon: {fileID: 21300000, guid: 6c4f8e9c0ae558345997f19540ad4dad, type: 3}
   wasteType: 1
-  wasteLifetime: 20
+  wasteLifetime: 40
   fact: 

@@ -16,5 +16,5 @@ MonoBehaviour:
   wasteName: Banana
   wasteIcon: {fileID: 21300000, guid: cef5b2366734f74479d769ee145a75d8, type: 3}
   wasteType: 0
-  wasteLifetime: 16
+  wasteLifetime: 15
   fact: 

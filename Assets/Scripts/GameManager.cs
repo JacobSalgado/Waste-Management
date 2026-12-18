@@ -226,4 +226,13 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
+    public void DecreaseScore(int amount)
+    {
+        currentScore -= amount;
+        if(currentScore < 0)
+        {
+            currentScore = 0;
+        }
+    }
+
 }

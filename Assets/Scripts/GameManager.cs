@@ -117,7 +117,7 @@ public class GameManager : MonoBehaviour
             {
                 WasteManager.Instance.wasteList.Clear();
                 uiManager.OpenGameOver();
-                uiManager.gameOverText.text = $"Game Over!\nHighestShift {currentShift}\n High Score: {highestScore}\nFinal Score: {currentScore}\n Total Money Earned: ${totalEarnings}";
+                uiManager.gameOverText.text = $"Game Over!\nHighest Shift {currentShift}\n High Score: {highestScore}\nFinal Score: {currentScore}\n Total Money Earned: ${totalEarnings}";
                 return;
             }
             else
@@ -180,19 +180,19 @@ public class GameManager : MonoBehaviour
         switch (GetLetterGrade())
         {
             case LetterGrade.A:
-                currentEarnings = 200;
+                currentEarnings = 10000;
                 totalEarnings += currentEarnings;
                 break;
             case LetterGrade.B:
-                currentEarnings = 150;
+                currentEarnings = 8500;
                 totalEarnings += currentEarnings;
                 break;
             case LetterGrade.C:
-                currentEarnings = 100;
+                currentEarnings = 5000;
                 totalEarnings += currentEarnings;
                 break;
             case LetterGrade.D:
-                currentEarnings = 50;
+                currentEarnings = 2500;
                 totalEarnings += currentEarnings;
                 break;
             case LetterGrade.F:

@@ -17,6 +17,8 @@ public class WasteManager : MonoBehaviour
 
     [SerializeField] private float spawnIntervalRemaining;
 
+    private bool wasShiftActive = false;
+
     public void Start()
     {
         OnWasteListChanged?.Invoke();
@@ -35,6 +37,14 @@ public class WasteManager : MonoBehaviour
 
     private void Update()
     {
+        if(GameManager.Instance.IsShiftActive && !wasShiftActive)
+        {
+            SpawnWaste();
+            CalculateSpawnInterval();
+        }
+        
+        wasShiftActive = GameManager.Instance.IsShiftActive;
+
         for (int i = wasteList.Count - 1; i >= 0; i--)
         {
             if (wasteList[i].TimerCountdown(Time.deltaTime))

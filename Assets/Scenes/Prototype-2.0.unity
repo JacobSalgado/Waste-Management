@@ -15695,7 +15695,7 @@ MonoBehaviour:
     timeRemaining: 0
   - wasteData: {fileID: 0}
     timeRemaining: 0
-  baseSpawnInterval: 10
+  baseSpawnInterval: 60
   intervalReduction: 10
   spawnIntervalRemaining: 0
 --- !u!1 &1220519787
@@ -19039,12 +19039,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e950bfde1716454e824ea6f6e7da3af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  playerMoney: 500000
+  playerMoney: 0
   currentEarnings: 0
   correctDeliveryReward: 100
   incorrectDeliveryPenalty: 50
   currentScore: 0
-  shiftDuration: 20
+  shiftDuration: 300
   shiftTimeRemaining: 0
   minutes: 0
   seconds: 0

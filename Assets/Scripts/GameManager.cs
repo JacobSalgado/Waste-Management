@@ -16,7 +16,9 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance{get; private set; }
 
     [Header("Economy")]
-    [SerializeField] private int playerMoney = 500000;
+    [SerializeField] private int playerMoney = 0;
+    [SerializeField] private int currentEarnings = 0;
+    public int PlayerMoney => playerMoney;
 
     [Header("Scoring")]
     [SerializeField] private int correctDeliveryReward = 100;
@@ -38,8 +40,15 @@ public class GameManager : MonoBehaviour
 
     private bool isGameOver = false;
 
+    [Header("UI References")]
 
-    public int PlayerMoney => playerMoney;
+    public UIManager uiManager;
+
+    [Header("Statistics")]
+    private int totalEarnings = 0;
+    private int highestScore = 0;
+
+
 
     private void Awake()
     {
@@ -103,6 +112,23 @@ public class GameManager : MonoBehaviour
         {
             isShiftActive = false;
             Debug.Log($"Shift {currentShift} ended.");
+            GetHighScore();
+            if(GetLetterGrade() == LetterGrade.F)
+            {
+                WasteManager.Instance.wasteList.Clear();
+                uiManager.OpenGameOver();
+                uiManager.gameOverText.text = $"Game Over!\nHighest Shift {currentShift}\n High Score: {highestScore}\nFinal Score: {currentScore}\n Total Money Earned: ${totalEarnings}";
+                return;
+            }
+            else
+            {
+                WasteManager.Instance.wasteList.Clear();
+                uiManager.OpenStats();
+                uiManager.performanceText.text = $"Shift {currentShift} Performance:\nScore: {currentScore}\nGrade: {GetLetterGrade()}";
+                GeneratePayCheck();
+                playerMoney += currentEarnings;
+                uiManager.moneyEarnedText.text = $"Money Earned: ${currentEarnings}\nTotal Money: ${playerMoney}";
+            }
         }
     }
 
@@ -147,6 +173,50 @@ public class GameManager : MonoBehaviour
             return LetterGrade.D;
         else
             return LetterGrade.F;
+    }
+
+    public void GeneratePayCheck()
+    {
+        switch (GetLetterGrade())
+        {
+            case LetterGrade.A:
+                currentEarnings = 10000;
+                totalEarnings += currentEarnings;
+                break;
+            case LetterGrade.B:
+                currentEarnings = 8500;
+                totalEarnings += currentEarnings;
+                break;
+            case LetterGrade.C:
+                currentEarnings = 5000;
+                totalEarnings += currentEarnings;
+                break;
+            case LetterGrade.D:
+                currentEarnings = 2500;
+                totalEarnings += currentEarnings;
+                break;
+            case LetterGrade.F:
+                currentEarnings = 0;
+                totalEarnings += currentEarnings;
+                break;
+        }
+    }
+    public void ResetGame()
+    {
+        playerMoney = 0;
+        currentScore = 0;
+        currentShift = 0;
+        isGameOver = false;
+        uiManager.CloseGameOver();
+        AdvanceShift();
+    }
+    public void GetHighScore()
+    {
+        if(currentScore > highestScore)
+        {
+            highestScore = currentScore;
+            Debug.Log($"New high score: {highestScore}");
+        }
     }
 
     private void TriggerGameOver()

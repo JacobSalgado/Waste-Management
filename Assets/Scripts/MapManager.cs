@@ -41,6 +41,7 @@ public class MapManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI timeRemaining;
     [SerializeField] private TextMeshProUGUI currentScore;
     [SerializeField] private TextMeshProUGUI currencyAmount;
+     [SerializeField] private GameObject statsPanel;
 
     [SerializeField] private GameObject gridSpace; // contains all the visual tiles of the map
     private readonly HashSet<Vector2Int> presetBarriers = new HashSet<Vector2Int>();
@@ -237,5 +238,15 @@ public class MapManager : MonoBehaviour
         foreach (Facility facility in facilities)
             if (facility.Accepts(type)) return facility;
         return null;
+    }
+
+    public void OpenStats()
+    {
+        statsPanel.SetActive(true);
+    }
+
+    public void CloseStats()
+    {
+        statsPanel.SetActive(false);
     }
 }

@@ -22,6 +22,8 @@ public class TruckFleetManager : MonoBehaviour
     [SerializeField] private int maxTrucks = 5;
     [SerializeField] private List<Vector2Int> originCells = new List<Vector2Int>();
 
+    [SerializeField] private float sellRefundPercentage = 0.5f;
+
     [Header("References")]
     [SerializeField] private MapManager testing;
 
@@ -73,7 +75,22 @@ public class TruckFleetManager : MonoBehaviour
             return false;
         }
 
-        Vector2Int origin = originCells[trucks.Count];
+        Vector2Int? availableOrigin = null;
+        foreach (Vector2Int cell in originCells)
+        {
+            bool occupied = trucks.Exists(truck => truck.OriginCell == cell);
+            if (!occupied)
+            {
+                availableOrigin = cell;
+                break;
+            }
+        }
+        if (availableOrigin == null)
+        {
+            Debug.LogWarning("No available origin cell for new truck.");
+            return false;
+        }
+        Vector2Int origin = availableOrigin.Value;
         Vector3 position = Pathfinding.Instance.GetCellCenter(origin.x, origin.y);
 
         Truck truck = Instantiate(data.prefab, position, GridSpace.Upright);
@@ -165,7 +182,9 @@ public class TruckFleetManager : MonoBehaviour
             {
                 ActiveWasteInstance cargo = truck.UnloadCargo();
                 WasteData wasteData = cargo.wasteData;
+
                 bool correct = truck.Destination.Accepts(wasteData.wasteType);
+
                 GameManager.Instance.ProcessDeliveryResult(correct);
 
                 Debug.Log($"{wasteData.wasteName} → " + $"{truck.Destination.Data.displayName}: " + $"{(correct ? "CORRECT" : "WRONG")}");
@@ -175,10 +194,19 @@ public class TruckFleetManager : MonoBehaviour
 
             truck.GoTo(truck.OriginCell, null); // go back to the original spot
         }
-        else if (truck.TargetCell == truck.OriginCell) // truck is back in origin location
+        else
         {
-            Debug.Log("Truck is back at origin cell. Ready for new assignment.");
+            if(truck.TargetCell != truck.OriginCell)
+            {
+                Debug.LogWarning("Truck reached a target cell but has no destination and is not at origin.");
+                truck.GoTo(truck.OriginCell, null); // go back to the original spot
+            }
+            else
+            {
+                Debug.LogWarning("Truck reached a target cell but has no destination and is already at origin.");
+            }
         }
+        
     }
 
     private Vector3 GetMouseWorldPosition(Vector2 screen)
@@ -233,5 +261,38 @@ public class TruckFleetManager : MonoBehaviour
 
         GameManager.Instance.AddMoney(cost);
         return false;
+    }
+
+    public bool TrySellTruck()
+    {
+        if (selectedTruck == null)
+        {
+            Debug.LogWarning("Cannot sell truck. Truck reference is null.");
+            return false;
+        }
+
+        if (selectedTruck.State != TruckState.IDLE || selectedTruck.TargetCell != selectedTruck.OriginCell)
+        {
+            Debug.LogWarning("Cannot sell truck. Truck is not idle or not at its origin cell.");
+            return false;
+        }
+        
+        Truck truckToSell = selectedTruck;
+
+        int refundAmount = Mathf.RoundToInt(truckToSell.Data.cost * sellRefundPercentage);
+
+        Select(null); // Deselect the truck before selling it
+        truckToSell.ReachedTarget -= HandleReachedTarget;
+        trucks.Remove(truckToSell);
+        GameManager.Instance.AddMoney(refundAmount);
+
+        Destroy(truckToSell.gameObject);
+        
+        return true;
+    }
+
+    public void SellTruck()
+    {
+        TrySellTruck();
     }
 }

@@ -40,6 +40,7 @@ public class WasteManager : MonoBehaviour
         if(GameManager.Instance.IsShiftActive && !wasShiftActive)
         {
             SpawnWaste();
+            SpawnWaste();
             CalculateSpawnInterval();
         }
         
@@ -59,6 +60,7 @@ public class WasteManager : MonoBehaviour
 
             if (spawnIntervalRemaining <= 0f)
             {
+                SpawnWaste();
                 SpawnWaste();
                 CalculateSpawnInterval();
             }
@@ -108,6 +110,7 @@ public class WasteManager : MonoBehaviour
     
         wasteList.RemoveAt(index);
         OnWasteListChanged?.Invoke();
+        GameManager.Instance.DecreaseScore(60);
     }
 
     public void CalculateSpawnInterval()

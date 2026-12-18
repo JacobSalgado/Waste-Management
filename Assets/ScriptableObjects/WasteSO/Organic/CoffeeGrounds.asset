@@ -16,5 +16,5 @@ MonoBehaviour:
   wasteName: Coffee Grounds
   wasteIcon: {fileID: 21300000, guid: be9b180e8e3888f4fbb6d0ba8e2caf1f, type: 3}
   wasteType: 0
-  wasteLifetime: 20
+  wasteLifetime: 15
   fact: 

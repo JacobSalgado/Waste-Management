@@ -16,7 +16,9 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance{get; private set; }
 
     [Header("Economy")]
-    [SerializeField] private int playerMoney = 500000;
+    [SerializeField] private int playerMoney = 0;
+    [SerializeField] private int totalEarnings = 0;
+    public int PlayerMoney => playerMoney;
 
     [Header("Scoring")]
     [SerializeField] private int correctDeliveryReward = 100;
@@ -38,8 +40,7 @@ public class GameManager : MonoBehaviour
 
     private bool isGameOver = false;
 
-
-    public int PlayerMoney => playerMoney;
+    public UIManager uiManager;
 
     private void Awake()
     {
@@ -103,6 +104,19 @@ public class GameManager : MonoBehaviour
         {
             isShiftActive = false;
             Debug.Log($"Shift {currentShift} ended.");
+            if(GetLetterGrade() == LetterGrade.F)
+            {
+                TriggerGameOver();
+                return;
+            }
+            else
+            {
+                uiManager.OpenStats();
+                uiManager.performanceText.text = $"Shift {currentShift} Performance:\nScore: {currentScore}\nGrade: {GetLetterGrade()}";
+                GeneratePayCheck();
+                playerMoney += totalEarnings;
+                uiManager.moneyEarnedText.text = $"Money Earned: ${totalEarnings}\nTotal Money: ${playerMoney}";
+            }
         }
     }
 
@@ -147,6 +161,28 @@ public class GameManager : MonoBehaviour
             return LetterGrade.D;
         else
             return LetterGrade.F;
+    }
+
+    public void GeneratePayCheck()
+    {
+        switch (GetLetterGrade())
+        {
+            case LetterGrade.A:
+                totalEarnings = 200;
+                break;
+            case LetterGrade.B:
+                totalEarnings = 150;
+                break;
+            case LetterGrade.C:
+                totalEarnings = 100;
+                break;
+            case LetterGrade.D:
+                totalEarnings = 50;
+                break;
+            case LetterGrade.F:
+                totalEarnings = 0;
+                break;
+        }
     }
 
     private void TriggerGameOver()

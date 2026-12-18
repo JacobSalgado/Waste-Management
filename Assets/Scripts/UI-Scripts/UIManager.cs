@@ -19,6 +19,10 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject gameUI;
     [SerializeField] private RectTransform leftPanel;
     [SerializeField] private RectTransform topBar;
+    [SerializeField] private GameObject statsPanel;
+    public TextMeshProUGUI moneyEarnedText;
+    public TextMeshProUGUI performanceText;
+
 
     [Header("Share of the screen used by the UI")]
     [SerializeField, Range(0f, 0.5f)] private float leftWidth = 0.25f;
@@ -77,5 +81,14 @@ public class UIManager : MonoBehaviour
         target.anchorMax = max;
         target.offsetMin = Vector2.zero;
         target.offsetMax = Vector2.zero;
+    }
+    public void OpenStats()
+    {
+        statsPanel.SetActive(true);
+    }
+
+    public void CloseStats()
+    {
+        statsPanel.SetActive(false);
     }
 }

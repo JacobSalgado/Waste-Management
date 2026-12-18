@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WasteData
   wasteID: 
   wasteName: Car Battery
-  wasteIcon: {fileID: 0}
+  wasteIcon: {fileID: 21300000, guid: 3bc42e787e4428e4bbd62046a515996e, type: 3}
   wasteType: 1
   wasteLifetime: 14
   fact: 

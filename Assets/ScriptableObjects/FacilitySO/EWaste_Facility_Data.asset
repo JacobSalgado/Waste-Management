@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Electronics Recycling Facility
   description: Dismantles old electronics to recover valuable metals and safely remove
     toxic components
-  acceptedWaste: 03000000
+  acceptedWaste: 02000000
   prefab: {fileID: 5018779990540609617, guid: c980f5cec877d4040b25ae439928da9c, type: 3}
   footprint: {x: 1, y: 1}
   dockOffset: {x: 0, y: 0}

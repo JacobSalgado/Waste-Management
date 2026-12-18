@@ -18480,6 +18480,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4995614051361679304, guid: 84fc9e0bd71524445b0d6b16565be77c, type: 3}
+      propertyPath: m_text
+      value: 'Cost: 10,000'
+      objectReference: {fileID: 0}
     - target: {fileID: 6812455593679100602, guid: 84fc9e0bd71524445b0d6b16565be77c, type: 3}
       propertyPath: m_Name
       value: TruckShop
@@ -18487,6 +18491,10 @@ PrefabInstance:
     - target: {fileID: 6812455593679100602, guid: 84fc9e0bd71524445b0d6b16565be77c, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7797730910996203311, guid: 84fc9e0bd71524445b0d6b16565be77c, type: 3}
+      propertyPath: m_text
+      value: 'Cost: 20,000'
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

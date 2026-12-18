@@ -22,6 +22,8 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject statsPanel;
     public TextMeshProUGUI moneyEarnedText;
     public TextMeshProUGUI performanceText;
+    [SerializeField] private GameObject gameOverPanel;
+    public TextMeshProUGUI gameOverText;
 
 
     [Header("Share of the screen used by the UI")]
@@ -90,5 +92,13 @@ public class UIManager : MonoBehaviour
     public void CloseStats()
     {
         statsPanel.SetActive(false);
+    }
+    public void OpenGameOver()
+    {
+        gameOverPanel.SetActive(true);
+    }
+    public void CloseGameOver()
+    {
+        gameOverPanel.SetActive(false);
     }
 }

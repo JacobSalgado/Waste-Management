@@ -17,7 +17,7 @@ public class GameManager : MonoBehaviour
 
     [Header("Economy")]
     [SerializeField] private int playerMoney = 0;
-    [SerializeField] private int totalEarnings = 0;
+    [SerializeField] private int currentEarnings = 0;
     public int PlayerMoney => playerMoney;
 
     [Header("Scoring")]
@@ -40,7 +40,15 @@ public class GameManager : MonoBehaviour
 
     private bool isGameOver = false;
 
+    [Header("UI References")]
+
     public UIManager uiManager;
+
+    [Header("Statistics")]
+    private int totalEarnings = 0;
+    private int highestScore = 0;
+
+
 
     private void Awake()
     {
@@ -104,18 +112,22 @@ public class GameManager : MonoBehaviour
         {
             isShiftActive = false;
             Debug.Log($"Shift {currentShift} ended.");
+            GetHighScore();
             if(GetLetterGrade() == LetterGrade.F)
             {
-                TriggerGameOver();
+                WasteManager.Instance.wasteList.Clear();
+                uiManager.OpenGameOver();
+                uiManager.gameOverText.text = $"Game Over!\nHighestShift {currentShift}\n High Score: {highestScore}\nFinal Score: {currentScore}\n Total Money Earned: ${totalEarnings}";
                 return;
             }
             else
             {
+                WasteManager.Instance.wasteList.Clear();
                 uiManager.OpenStats();
                 uiManager.performanceText.text = $"Shift {currentShift} Performance:\nScore: {currentScore}\nGrade: {GetLetterGrade()}";
                 GeneratePayCheck();
-                playerMoney += totalEarnings;
-                uiManager.moneyEarnedText.text = $"Money Earned: ${totalEarnings}\nTotal Money: ${playerMoney}";
+                playerMoney += currentEarnings;
+                uiManager.moneyEarnedText.text = $"Money Earned: ${currentEarnings}\nTotal Money: ${playerMoney}";
             }
         }
     }
@@ -168,20 +180,42 @@ public class GameManager : MonoBehaviour
         switch (GetLetterGrade())
         {
             case LetterGrade.A:
-                totalEarnings = 200;
+                currentEarnings = 200;
+                totalEarnings += currentEarnings;
                 break;
             case LetterGrade.B:
-                totalEarnings = 150;
+                currentEarnings = 150;
+                totalEarnings += currentEarnings;
                 break;
             case LetterGrade.C:
-                totalEarnings = 100;
+                currentEarnings = 100;
+                totalEarnings += currentEarnings;
                 break;
             case LetterGrade.D:
-                totalEarnings = 50;
+                currentEarnings = 50;
+                totalEarnings += currentEarnings;
                 break;
             case LetterGrade.F:
-                totalEarnings = 0;
+                currentEarnings = 0;
+                totalEarnings += currentEarnings;
                 break;
+        }
+    }
+    public void ResetGame()
+    {
+        playerMoney = 0;
+        currentScore = 0;
+        currentShift = 0;
+        isGameOver = false;
+        uiManager.CloseGameOver();
+        AdvanceShift();
+    }
+    public void GetHighScore()
+    {
+        if(currentScore > highestScore)
+        {
+            highestScore = currentScore;
+            Debug.Log($"New high score: {highestScore}");
         }
     }
 

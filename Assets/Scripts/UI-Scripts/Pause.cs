@@ -1,24 +1,38 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class Pause : MonoBehaviour
 {
-    public GameObject pauseMenuUI;
-    private bool isPaused = false;
+    public static bool GameIsPaused = false;
 
-    [Header("Input")]
-    [SerializeField]
-    private InputAction escapeButton =
-        new InputAction("LeftClick", InputActionType.Button, "<Mouse>/leftButton");
+    public InputAction pauseButton;
+
+    [Header("Menu stuff")]
+    [SerializeField] private GameObject pauseMenuUI;
+    [SerializeField] private GameObject controlsUI;
+    [SerializeField] private GameObject facilityGuideUI;
+
+    private string startMenuScene = "Menu";
+
+    private void Awake()
+    {
+        pauseButton.Enable();
+    }
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (pauseButton.triggered)
         {
-            if (isPaused)
+            Debug.Log("Escape Key being pressed!");
+            if (GameIsPaused)
+            {
                 ResumeGame();
+            }
             else
+            {
                 PauseGame();
+            }
         }
     }
 
@@ -26,13 +40,39 @@ public class Pause : MonoBehaviour
     {
         pauseMenuUI.SetActive(false);
         Time.timeScale = 1f;
-        isPaused = false;
+        GameIsPaused = false;
     }
 
-    public void PauseGame()
+    private void PauseGame()
     {
         pauseMenuUI.SetActive(true);
         Time.timeScale = 0f;
-        isPaused = true;
+        GameIsPaused = true;
+    }
+
+    public void LoadControlsMenu()
+    {
+        Debug.Log("LOADING MENU...");
+        controlsUI.SetActive(true);
+        pauseMenuUI.SetActive(false);
+    }
+
+    public void LoadGuideMenu()
+    {
+        facilityGuideUI.SetActive(true);
+        pauseMenuUI.SetActive(false);
+    }
+
+    public void QuitGame()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(startMenuScene);
+    }
+
+    public void PauseBackButton()
+    {
+        pauseMenuUI.SetActive(true);
+        facilityGuideUI.SetActive(false);
+        controlsUI.SetActive(false);
     }
 }

@@ -1,78 +1,104 @@
-using UnityEngine;
-using UnityEngine.UI;
+using NUnit.Framework;
 using TMPro;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using RangeAttribute = UnityEngine.RangeAttribute;
 
 public class UIManager : MonoBehaviour
 {
     [Header("Welcome Screen")]
-    [SerializeField] private Button startButton;
-    [SerializeField] private TextMeshProUGUI projectTitle;
+    [SerializeField] private GameObject welcomePanel;
+    [SerializeField] private GameObject directionsPanel;
 
-    [Header("Office Gameplay")]
-    [SerializeField] private Button purchaseFacility;
-    [SerializeField] private Button purchaseTruck;
-    [SerializeField] private Button activeSimButton;
+    [Header("")]
+    [SerializeField] private Button nextButtonToDirections;
 
-    [Header("Screenspace")]
-    [SerializeField] private TextMeshProUGUI budgetText;
-    [SerializeField] private TextMeshProUGUI dayCountText;
-    [SerializeField] private TextMeshProUGUI landfillUsageText;
-    [SerializeField] private TextMeshProUGUI trucksText;
-    [SerializeField] private TextMeshProUGUI facilitiesText;
-    [SerializeField] private TextMeshProUGUI cityDirtinessText;
+    [Header("Gameplay UI")]
+    [SerializeField] private Camera mapCamera;
+    [SerializeField] private GameObject gameUI;
+    [SerializeField] private RectTransform leftPanel;
+    [SerializeField] private RectTransform topBar;
+    [SerializeField] private GameObject statsPanel;
+    public TextMeshProUGUI moneyEarnedText;
+    public TextMeshProUGUI performanceText;
+    [SerializeField] private GameObject gameOverPanel;
+    public TextMeshProUGUI gameOverText;
 
-    [Header("End of Week")]
-    [SerializeField] private TextMeshProUGUI weekCompleteText;
 
-    private TextMeshProUGUI activeSimLabel;
+    [Header("Share of the screen used by the UI")]
+    [SerializeField, Range(0f, 0.5f)] private float leftWidth = 0.25f;
+    [SerializeField, Range(0f, 0.5f)] private float topHeight = 0.1f;
 
-    [Header("Switch Camera Reference")]
-    [SerializeField] private SwitchCameraView switchCameraView;
+    private void Awake()
+    {
+        welcomePanel.SetActive(true);
+        gameUI.SetActive(false);
+
+        Time.timeScale = 0f;
+    }
+
+    public void ContinueToDirections()
+    {
+        welcomePanel.SetActive(false);
+        directionsPanel.SetActive(true);
+    }
+
+    /// <summary>
+    /// Entering the game screen with all the proper UI and gameplay
+    /// </summary>
+    public void ContinueToGame()
+    {
+        ApplyLayout();
+        directionsPanel.SetActive(false);
+        gameUI.SetActive(true);
+        Time.timeScale = 1f;
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        activeSimLabel = activeSimButton.GetComponentInChildren<TextMeshProUGUI>();
-        weekCompleteText.gameObject.SetActive(false);
-
-        SetGameplayUI(false);
-        startButton.onClick.AddListener(StartGame);
+        //nextButtonToDirections.onClick.AddListener(ContinueToDirections);
     }
 
 
     void StartGame()
     {
-        startButton.gameObject.SetActive(false);
-        projectTitle.gameObject.SetActive(false);
-        SetGameplayUI(true);
+        
     }
 
-    void SetGameplayUI(bool visible)
+    [ContextMenu("Apply Layout")]
+    private void ApplyLayout()
     {
-        purchaseFacility.gameObject.SetActive(visible);
-        purchaseTruck.gameObject.SetActive(visible);
-        budgetText.gameObject.SetActive(visible);
-        dayCountText.gameObject.SetActive(visible);
-        trucksText.gameObject.SetActive(visible);
-        landfillUsageText.gameObject.SetActive(visible);
-        facilitiesText.gameObject.SetActive(visible);
-        cityDirtinessText.gameObject.SetActive(visible);
+        // map gets whatever the UI doesn't use.
+        mapCamera.rect = new Rect(leftWidth, 0f, 1f - leftWidth, 1f - topHeight);
+
+        Stretch(leftPanel, new Vector2(0f, 0f), new Vector2(leftWidth, 1f));
+        Stretch(topBar, new Vector2(leftWidth, 1f - topHeight), new Vector2(1f, 1f));
     }
 
-    void UpdateSimButton(bool active)
+    private static void Stretch(RectTransform target, Vector2 min, Vector2 max)
     {
-        switchCameraView.switchCam(); // <-- this switches the camera when the user activates the sim, making it more seamlessly
+        target.anchorMin = min;
+        target.anchorMax = max;
+        target.offsetMin = Vector2.zero;
+        target.offsetMax = Vector2.zero;
+    }
+    public void OpenStats()
+    {
+        statsPanel.SetActive(true);
     }
 
-    void ShowWeekComplete()
+    public void CloseStats()
     {
-        activeSimButton.gameObject.SetActive(false);
-        weekCompleteText.gameObject.SetActive(true);
-        weekCompleteText.text = "Week Complete!";
+        statsPanel.SetActive(false);
     }
-
-    void OnDestroy()
+    public void OpenGameOver()
     {
-   
+        gameOverPanel.SetActive(true);
+    }
+    public void CloseGameOver()
+    {
+        gameOverPanel.SetActive(false);
     }
 }

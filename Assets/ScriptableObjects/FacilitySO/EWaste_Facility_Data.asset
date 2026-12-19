@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f965d9bf054aac46b43db451a098265, type: 3}
+  m_Name: EWaste_Facility_Data
+  m_EditorClassIdentifier: Assembly-CSharp::FacilityData
+  displayName: Electronics Recycling Facility
+  description: Dismantles old electronics to recover valuable metals and safely remove
+    toxic components
+  acceptedWaste: 02000000
+  prefab: {fileID: 5018779990540609617, guid: c980f5cec877d4040b25ae439928da9c, type: 3}
+  footprint: {x: 1, y: 1}
+  dockOffset: {x: 0, y: 0}

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Composting_Facility_Data4
   m_EditorClassIdentifier: Assembly-CSharp::FacilityData
   displayName: Composting Facility
-  description: Breaks donw food scraps and yard waste into nutrient-rich compost
+  description: Breaks down food scraps and yard waste into nutrient-rich compost
   acceptedWaste: 00000000
   prefab: {fileID: 4628015560601045738, guid: 413c3de18b4029143bc661e479ff9877, type: 3}
   footprint: {x: 1, y: 1}

@@ -17,4 +17,5 @@ MonoBehaviour:
   wasteIcon: {fileID: 21300000, guid: 4c384850b4db3944485cb4818ace7c9f, type: 3}
   wasteType: 3
   wasteLifetime: 25
-  fact: 
+  fact: Transfer stations group couches into large loads, so one big truck makes
+    the long trip instead of many.

@@ -17,4 +17,5 @@ MonoBehaviour:
   wasteIcon: {fileID: 21300000, guid: fe28f9fcd82e4834e8d98e7b24b190c8, type: 3}
   wasteType: 2
   wasteLifetime: 45
-  fact: 
+  fact: Recyclers remove the laptop's battery first, since damaged batteries can
+    start fires, then recover the metals.

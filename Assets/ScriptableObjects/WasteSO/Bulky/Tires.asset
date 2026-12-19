@@ -17,4 +17,5 @@ MonoBehaviour:
   wasteIcon: {fileID: 21300000, guid: dd1bdb48788e6de429c5b7ade0795f5e, type: 3}
   wasteType: 3
   wasteLifetime: 25
-  fact: 
+  fact: Tires are shreedded into crumb rubber for playgrounds, running tracks and
+    roads

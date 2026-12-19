@@ -295,4 +295,22 @@ public class TruckFleetManager : MonoBehaviour
     {
         TrySellTruck();
     }
+
+    // A truck is ready if it's empty, idle and parked at its origin.
+    private static bool IsReady(Truck truck)
+    {
+        return !truck.HasCargo
+            && truck.State == TruckState.IDLE
+            && truck.TargetCell == truck.OriginCell;
+    }
+
+    public int ReadyTruckCount()
+    {
+        int count = 0;
+        foreach (Truck truck in trucks)
+        {
+            if (IsReady(truck)) count++;
+        }
+        return count;
+    }
 }

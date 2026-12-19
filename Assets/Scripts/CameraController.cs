@@ -30,7 +30,7 @@ public class CameraController : MonoBehaviour
 
     private void Start()
     {
-        newPosition = transform.position;
+        newPosition = new Vector3(transform.position.x, transform.position.y, farthestZoom);
     }
 
     private void Update()

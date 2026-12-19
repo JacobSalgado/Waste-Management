@@ -17,4 +17,5 @@ MonoBehaviour:
   wasteIcon: {fileID: 21300000, guid: 9e36bd691fbcb9d4fb6ced5290804b2f, type: 3}
   wasteType: 2
   wasteLifetime: 45
-  fact: 
+  fact: Cables jam regular recycling machines. Electronics recyclers strip them to
+    recover the copper inside.

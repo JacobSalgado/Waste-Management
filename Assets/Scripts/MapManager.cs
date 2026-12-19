@@ -41,7 +41,8 @@ public class MapManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI timeRemaining;
     [SerializeField] private TextMeshProUGUI currentScore;
     [SerializeField] private TextMeshProUGUI currencyAmount;
-     [SerializeField] private GameObject statsPanel;
+    [SerializeField] private TextMeshProUGUI trucksReady;
+    [SerializeField] private GameObject statsPanel;
 
     [SerializeField] private GameObject gridSpace; // contains all the visual tiles of the map
     private readonly HashSet<Vector2Int> presetBarriers = new HashSet<Vector2Int>();
@@ -218,6 +219,34 @@ public class MapManager : MonoBehaviour
                 }
             }
         }
+
+        // Block every cell covered by a 3D model placed under the Barriers tilemap
+        foreach (Transform child in barrierTilemap.transform)
+        {
+            Renderer[] renderers = child.GetComponentsInChildren<Renderer>();
+            if (renderers.Length == 0) continue;
+
+            Bounds bounds = renderers[0].bounds;
+            foreach (Renderer r in renderers) bounds.Encapsulate(r.bounds);
+
+            // Shrink slightly so a model touching a cell edge doesn't block the neighbor
+            float inset = grid.GetCellSize() * 0.1f;
+            grid.GetXY(bounds.min + new Vector3(inset, inset, 0f), out int minX, out int minY);
+            grid.GetXY(bounds.max - new Vector3(inset, inset, 0f), out int maxX, out int maxY);
+
+            for (int x = minX; x <= maxX; x++)
+            {
+                for (int y = minY; y <= maxY; y++)
+                {
+                    Vector2Int cell = new Vector2Int(x, y);
+                    if (!grid.IsValidGridPosition(cell)) continue;
+                    pathfinding.GetNode(x, y).SetIsWalkable(false);
+                    presetBarriers.Add(cell);
+                }
+            }
+        }
+
+        Debug.Log($"Barriers applied: {presetBarriers.Count} cells");
         //barrierTilemap.GetComponent<TilemapRenderer>().enabled = false;
     }
 
@@ -226,6 +255,9 @@ public class MapManager : MonoBehaviour
         timeRemaining.text = string.Format("{0:00}:{1:00}", GameManager.Instance.minutes, GameManager.Instance.seconds);
         currencyAmount.text = string.Format("${0:n0}", GameManager.Instance.PlayerMoney);
         currentScore.text = string.Format("Score: " + GameManager.Instance.CurrentScore);
+
+        TruckFleetManager fleet = TruckFleetManager.Instance;
+        trucksReady.text = string.Format("Trucks Ready: {0}/{1}", fleet.ReadyTruckCount(), fleet.TruckCount());
     }
 
     public bool TryGetFacility(Vector2Int cell, out Facility facility)

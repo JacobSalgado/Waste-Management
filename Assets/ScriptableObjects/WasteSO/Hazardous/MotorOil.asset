@@ -17,4 +17,5 @@ MonoBehaviour:
   wasteIcon: {fileID: 21300000, guid: c4cc99285734a874784ce5cfd5357579, type: 3}
   wasteType: 1
   wasteLifetime: 40
-  fact: 
+  fact: One gallon of used oil can pollute a million gallons of water. HHW sends
+    it to be refined.
